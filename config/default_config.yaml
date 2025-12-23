@@ -1,0 +1,115 @@
+# Astribot Training Platform 默认配置
+
+# ============================================================================
+# 数据路径配置
+# ============================================================================
+paths:
+  # 原始数据存储目录
+  raw_data_dir: /workspace/astribot_rawdata
+  # 转换后的 LeRobot 数据集目录 (也是训练时的数据集搜索目录)
+  lerobot_data_dir: /workspace
+  # 默认转换输出目录
+  convert_output_dir: /workspace/astribot_lerobot_001
+  # 模型输出目录
+  output_dir: /root/outputs
+  # 日志目录
+  log_dir: /root/astribot_training_platform/logs
+
+# ============================================================================
+# rclone 配置
+# ============================================================================
+rclone:
+  # rclone 远程名称 (需要在 ~/.config/rclone/rclone.conf 中配置)
+  remote_name: astribot_server
+  # 远程数据路径
+  remote_path: /data/astribot_recordings
+  # 同步选项
+  options:
+    - --progress
+    - --transfers=4
+    - --checkers=8
+    - --contimeout=60s
+    - --timeout=300s
+    - --retries=3
+    - --low-level-retries=10
+
+# ============================================================================
+# 数据转换配置
+# ============================================================================
+convert:
+  # 默认 FPS
+  fps: 30
+  # 默认 repo_id
+  default_repo_id: astribot/dataset
+  # 机器人类型
+  robot_type: astribot_s1
+  # 视频编码
+  video_backend: pyav
+  # 图像写入线程数
+  image_writer_threads: 4
+  # 是否合并 episodes
+  merge_episodes: true
+
+# ============================================================================
+# 训练配置
+# ============================================================================
+training:
+  # 默认策略类型
+  default_policy: act
+  # 支持的策略类型
+  available_policies:
+    - act
+    - diffusion
+    - tdmpc
+    - vqbet
+  
+  # 默认训练参数
+  defaults:
+    steps: 50000
+    batch_size: 8
+    num_workers: 4
+    save_freq: 10000
+    eval_freq: 20000
+    log_freq: 200
+    seed: 1000
+  
+  # ACT 策略默认参数
+  act:
+    chunk_size: 100
+    n_obs_steps: 1
+    dim_model: 256
+    n_heads: 8
+    dim_feedforward: 1024
+    feedforward_activation: relu
+    n_encoder_layers: 4
+    n_decoder_layers: 1
+    use_vae: true
+    latent_dim: 32
+    n_vae_encoder_layers: 4
+  
+  # Diffusion 策略默认参数
+  diffusion:
+    n_obs_steps: 2
+    horizon: 16
+    n_action_steps: 8
+    num_inference_steps: 100
+    input_perturbation: 0.1
+    crop_shape: [84, 84]
+
+# ============================================================================
+# WandB 配置
+# ============================================================================
+wandb:
+  enable: false
+  project: astribot-lerobot
+  entity: null
+
+# ============================================================================
+# UI 配置
+# ============================================================================
+ui:
+  server_name: "0.0.0.0"
+  server_port: 7860
+  share: false
+  theme: soft
+

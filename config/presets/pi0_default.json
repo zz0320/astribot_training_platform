@@ -1,0 +1,12 @@
+{
+  "policy": "pi0",
+  "steps": 50000,
+  "batch_size": 4,
+  "chunk_size": 50,
+  "n_action_steps": 50,
+  "num_inference_steps": 10,
+  "dtype": "bfloat16",
+  "gradient_checkpointing": true,
+  "_created": "2025-12-22 02:04",
+  "_description": "Built-in preset"
+}

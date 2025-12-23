@@ -1,0 +1,13 @@
+{
+  "policy": "diffusion",
+  "steps": 100000,
+  "batch_size": 64,
+  "horizon": 16,
+  "n_action_steps": 8,
+  "n_obs_steps": 2,
+  "noise_scheduler_type": "DDPM",
+  "num_train_timesteps": 100,
+  "num_inference_steps": 10,
+  "_created": "2025-12-22 02:04",
+  "_description": "Built-in preset"
+}

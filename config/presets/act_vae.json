@@ -1,0 +1,11 @@
+{
+  "policy": "act",
+  "steps": 100000,
+  "batch_size": 8,
+  "chunk_size": 100,
+  "use_vae": true,
+  "latent_dim": 32,
+  "kl_weight": 10.0,
+  "_created": "2025-12-22 02:04",
+  "_description": "Built-in preset"
+}
